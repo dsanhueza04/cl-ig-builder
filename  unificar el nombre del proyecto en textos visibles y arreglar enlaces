@@ -1,0 +1,96 @@
+warning: in the working copy of 'docs/kit/LEEME.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'examples/ejercicio-1-presion-arterial/datos.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'libro/ejemplo.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'libro/fsh.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'libro/plantilla.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/crear_kit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'templates/ig-base/input/pagecontent/index.md', LF will be replaced by CRLF the next time Git touches it
+[1mdiff --git a/docs/kit/LEEME.md b/docs/kit/LEEME.md[m
+[1mindex ab0a182..42507cc 100644[m
+[1m--- a/docs/kit/LEEME.md[m
+[1m+++ b/docs/kit/LEEME.md[m
+[36m@@ -1,6 +1,6 @@[m
+ # cl-ig-kit: de un Excel a una guía de implementación FHIR (CL Core 1.9.3)[m
+ [m
+[31m-Esta carpeta es la versión liviana de [cl-core-ig-agents](https://github.com/) para **probar la herramienta**: sin pruebas internas, sin mediciones de desarrollo, solo lo necesario para crear una guía propia.[m
+[32m+[m[32mEsta carpeta es la versión liviana de [cl-ig-builder](https://github.com/dsanhueza04/cl-ig-builder) para **probar la herramienta**: sin pruebas internas, sin mediciones de desarrollo, solo lo necesario para crear una guía propia.[m
+ [m
+ Qué hace: tú completas un libro de Excel (perfiles, extensiones, terminología, ejemplos…); la herramienta lo **revisa en español simple**, escribe el **FSH de forma determinista** (sin modelo de lenguaje: el mismo libro da siempre el mismo resultado) y construye la guía con **SUSHI** y el **IG Publisher**. Una persona revisa siempre el resultado. Es un borrador, no una guía oficial.[m
+ [m
+[1mdiff --git a/examples/ejercicio-1-presion-arterial/datos.py b/examples/ejercicio-1-presion-arterial/datos.py[m
+[1mindex e14f77d..45eba7f 100644[m
+[1m--- a/examples/ejercicio-1-presion-arterial/datos.py[m
+[1m+++ b/examples/ejercicio-1-presion-arterial/datos.py[m
+[36m@@ -173,7 +173,7 @@[m [mDATOS = {[m
+     ],[m
+     "Documentación": [[m
+         {"pagina": "inicio", "titulo": "Inicio",[m
+[31m-         "texto": "### Control de presión arterial (ejercicio)\n\nGuía de ejercicio **con datos ficticios**, creada con cl-core-ig-agents. "[m
+[32m+[m[32m         "texto": "### Control de presión arterial (ejercicio)\n\nGuía de ejercicio **con datos ficticios**, creada con cl-ig-builder. "[m
+                   "Define cómo registrar la presión arterial de personas en el programa cardiovascular de un centro de salud.\n\n"[m
+                   "Borrador: requiere revisión humana.\n\nVer los [artefactos](artifacts.html)."},[m
+         {"pagina": "decisiones", "titulo": "Decisiones de diseño",[m
+[1mdiff --git a/libro/ejemplo.py b/libro/ejemplo.py[m
+[1mindex f752fb5..24e0bb8 100644[m
+[1m--- a/libro/ejemplo.py[m
+[1m+++ b/libro/ejemplo.py[m
+[36m@@ -117,7 +117,7 @@[m [mDATOS = {[m
+     ],[m
+     "Documentación": [[m
+         {"pagina": "inicio", "titulo": "Inicio",[m
+[31m-         "texto": "### Control de frecuencia cardíaca (demo)\n\nGuía de ejemplo **con datos ficticios**, creada con cl-core-ig-agents. "[m
+[32m+[m[32m         "texto": "### Control de frecuencia cardíaca (demo)\n\nGuía de ejemplo **con datos ficticios**, creada con cl-ig-builder. "[m
+                   "Borrador: requiere revisión humana.\n\nVer los [artefactos](artifacts.html)."},[m
+         {"pagina": "decisiones", "titulo": "Decisiones de diseño",[m
+          "texto": "La frecuencia cardíaca solo es comparable si se conoce el contexto de la medición, por eso el perfil admite el elemento `method`."},[m
+[1mdiff --git a/libro/fsh.py b/libro/fsh.py[m
+[1mindex 66bb460..6f6a0d3 100644[m
+[1m--- a/libro/fsh.py[m
+[1m+++ b/libro/fsh.py[m
+[36m@@ -17,7 +17,7 @@[m [mfrom libro.lector import Libro[m
+ [m
+ PLANTILLA = Path(__file__).resolve().parent.parent / "templates" / "ig-base"[m
+ CLCORE_BASE = "https://hl7chile.cl/fhir/ig/clcore/StructureDefinition"[m
+[31m-AVISO_REVISION = "Borrador generado con cl-core-ig-agents. Requiere revisión humana antes de cualquier uso."[m
+[32m+[m[32mAVISO_REVISION = "Borrador generado con cl-ig-builder. Requiere revisión humana antes de cualquier uso."[m
+ [m
+ [m
+ def id_de(f: dict) -> str:[m
+[1mdiff --git a/libro/plantilla.py b/libro/plantilla.py[m
+[1mindex 7d89dc3..ec27e08 100644[m
+[1m--- a/libro/plantilla.py[m
+[1m+++ b/libro/plantilla.py[m
+[36m@@ -51,7 +51,7 @@[m [mdef _encabezados(ws, columnas) -> None:[m
+         h = ws.cell(FILA_ENCABEZADO, i, c.etiqueta)[m
+         h.font = Font(bold=True, color="FFFFFF")[m
+         h.fill = PatternFill("solid", fgColor="2F5597")[m
+[31m-        h.comment = Comment(f"{c.estado}. {c.ayuda}", "cl-core-ig-agents", width=320, height=110)[m
+[32m+[m[32m        h.comment = Comment(f"{c.estado}. {c.ayuda}", "cl-ig-builder", width=320, height=110)[m
+         ws.column_dimensions[get_column_letter(i)].width = c.ancho[m
+     ws.freeze_panes = ws.cell(PRIMERA_FILA, 1)[m
+ [m
+[1mdiff --git a/scripts/crear_kit.py b/scripts/crear_kit.py[m
+[1mindex d885619..db1e898 100644[m
+[1m--- a/scripts/crear_kit.py[m
+[1m+++ b/scripts/crear_kit.py[m
+[36m@@ -26,7 +26,7 @@[m [mIGNORAR = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", "runs"[m
+ PYPROJECT = '''[project][m
+ name = "cl-ig-kit"[m
+ version = "0.1.0"[m
+[31m-description = "Kit para probar cl-core-ig-agents: del Excel a una guía de implementación FHIR sobre CL Core 1.9.3."[m
+[32m+[m[32mdescription = "Kit para probar cl-ig-builder: del Excel a una guía de implementación FHIR sobre CL Core 1.9.3."[m
+ requires-python = ">=3.11"[m
+ dependencies = ["openpyxl>=3.1", "pyyaml>=6"][m
+ '''[m
+[1mdiff --git a/templates/ig-base/input/pagecontent/index.md b/templates/ig-base/input/pagecontent/index.md[m
+[1mindex 9496d6e..c66c76c 100644[m
+[1m--- a/templates/ig-base/input/pagecontent/index.md[m
+[1m+++ b/templates/ig-base/input/pagecontent/index.md[m
+[36m@@ -1,6 +1,6 @@[m
+ ### {{title}}[m
+ [m
+[31m-Guía de implementación generada con [cl-core-ig-agents](https://github.com/) sobre [CL Core 1.9.3](https://hl7chile.cl/fhir/ig/clcore/). **Borrador: requiere revisión humana antes de cualquier uso.**[m
+[32m+[m[32mGuía de implementación generada con [cl-ig-builder](https://github.com/dsanhueza04/cl-ig-builder) sobre [CL Core 1.9.3](https://hl7chile.cl/fhir/ig/clcore/). **Borrador: requiere revisión humana antes de cualquier uso.**[m
+ [m
+ Los datos de los ejemplos son ficticios y no corresponden a ninguna persona real. El contenido no es una guía clínica.[m
+ [m

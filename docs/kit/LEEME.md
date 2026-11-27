@@ -1,6 +1,6 @@
 # cl-ig-kit: de un Excel a una guía de implementación FHIR (CL Core 1.9.3)
 
-Esta carpeta es la versión liviana de [cl-core-ig-agents](https://github.com/) para **probar la herramienta**: sin pruebas internas, sin mediciones de desarrollo, solo lo necesario para crear una guía propia.
+Esta carpeta es la versión liviana de [cl-ig-builder](https://github.com/dsanhueza04/cl-ig-builder) para **probar la herramienta**: sin pruebas internas, sin mediciones de desarrollo, solo lo necesario para crear una guía propia.
 
 Qué hace: tú completas un libro de Excel (perfiles, extensiones, terminología, ejemplos…); la herramienta lo **revisa en español simple**, escribe el **FSH de forma determinista** (sin modelo de lenguaje: el mismo libro da siempre el mismo resultado) y construye la guía con **SUSHI** y el **IG Publisher**. Una persona revisa siempre el resultado. Es un borrador, no una guía oficial.
 

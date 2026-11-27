@@ -51,7 +51,7 @@ def _encabezados(ws, columnas) -> None:
         h = ws.cell(FILA_ENCABEZADO, i, c.etiqueta)
         h.font = Font(bold=True, color="FFFFFF")
         h.fill = PatternFill("solid", fgColor="2F5597")
-        h.comment = Comment(f"{c.estado}. {c.ayuda}", "cl-core-ig-agents", width=320, height=110)
+        h.comment = Comment(f"{c.estado}. {c.ayuda}", "cl-ig-builder", width=320, height=110)
         ws.column_dimensions[get_column_letter(i)].width = c.ancho
     ws.freeze_panes = ws.cell(PRIMERA_FILA, 1)
 

@@ -173,7 +173,7 @@ DATOS = {
     ],
     "Documentación": [
         {"pagina": "inicio", "titulo": "Inicio",
-         "texto": "### Control de presión arterial (ejercicio)\n\nGuía de ejercicio **con datos ficticios**, creada con cl-core-ig-agents. "
+         "texto": "### Control de presión arterial (ejercicio)\n\nGuía de ejercicio **con datos ficticios**, creada con cl-ig-builder. "
                   "Define cómo registrar la presión arterial de personas en el programa cardiovascular de un centro de salud.\n\n"
                   "Borrador: requiere revisión humana.\n\nVer los [artefactos](artifacts.html)."},
         {"pagina": "decisiones", "titulo": "Decisiones de diseño",

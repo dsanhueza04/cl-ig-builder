@@ -117,7 +117,7 @@ DATOS = {
     ],
     "Documentación": [
         {"pagina": "inicio", "titulo": "Inicio",
-         "texto": "### Control de frecuencia cardíaca (demo)\n\nGuía de ejemplo **con datos ficticios**, creada con cl-core-ig-agents. "
+         "texto": "### Control de frecuencia cardíaca (demo)\n\nGuía de ejemplo **con datos ficticios**, creada con cl-ig-builder. "
                   "Borrador: requiere revisión humana.\n\nVer los [artefactos](artifacts.html)."},
         {"pagina": "decisiones", "titulo": "Decisiones de diseño",
          "texto": "La frecuencia cardíaca solo es comparable si se conoce el contexto de la medición, por eso el perfil admite el elemento `method`."},

@@ -17,7 +17,7 @@ from libro.lector import Libro
 
 PLANTILLA = Path(__file__).resolve().parent.parent / "templates" / "ig-base"
 CLCORE_BASE = "https://hl7chile.cl/fhir/ig/clcore/StructureDefinition"
-AVISO_REVISION = "Borrador generado con cl-core-ig-agents. Requiere revisión humana antes de cualquier uso."
+AVISO_REVISION = "Borrador generado con cl-ig-builder. Requiere revisión humana antes de cualquier uso."
 
 
 def id_de(f: dict) -> str:

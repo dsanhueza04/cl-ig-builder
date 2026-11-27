@@ -26,7 +26,7 @@ IGNORAR = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", "runs"
 PYPROJECT = '''[project]
 name = "cl-ig-kit"
 version = "0.1.0"
-description = "Kit para probar cl-core-ig-agents: del Excel a una guía de implementación FHIR sobre CL Core 1.9.3."
+description = "Kit para probar cl-ig-builder: del Excel a una guía de implementación FHIR sobre CL Core 1.9.3."
 requires-python = ">=3.11"
 dependencies = ["openpyxl>=3.1", "pyyaml>=6"]
 '''
