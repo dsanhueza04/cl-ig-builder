@@ -72,6 +72,7 @@ def test_generar_archivo_inexistente_apunta_a_los_ejemplos(capsys):
 def test_ejemplos_lista_los_casos(capsys):
     assert cl_ig.main(["ejemplos"]) == 0
     salida = capsys.readouterr().out
+    salida = salida.replace("\\", "/")  # en Windows las rutas salen con \
     assert "examples/demo/spec.md" in salida and "peso-talla" in salida
 
 
