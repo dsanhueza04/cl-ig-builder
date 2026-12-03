@@ -169,7 +169,6 @@ Es un proyecto unipersonal. Parte del código y de la documentación se escribi�
 | [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) | Cómo está construido |
 | [`docs/DECISIONES.md`](docs/DECISIONES.md) | Por qué se decidió así |
 | [`docs/EXPERIMENTOS.md`](docs/EXPERIMENTOS.md) | Mediciones del camino con modelo |
-| [`docs/MEJORAS.md`](docs/MEJORAS.md) | Ideas y límites que podrían abordarse (sin compromisos) |
 | [`docs/LICENCIAS.md`](docs/LICENCIAS.md) | Licencias y procedencia |
 
 ## Estructura del repositorio
