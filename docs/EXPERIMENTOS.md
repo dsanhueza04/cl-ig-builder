@@ -295,4 +295,4 @@ Caso `saturacion-oxigeno` (LOINC 59408-5): el publisher exige además el código
 
 Cada lote reservado tiene n pequeño (un solo intento por caso): son señales, no garantías. Con el modelo local (`qwen2.5:7b`) no se logró reparar errores que solo ve el publisher (experimento 7). No se midió con un modelo de pago.
 
-Decisión (7 oct 2026): se cierra el ciclo de mediciones de reparación. Los hallazgos de diseño que quedan por hacer están en `PLAN.md`.
+
