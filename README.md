@@ -1,12 +1,12 @@
-# cl-ig-builder
+# GIA - Guías de Interoperabilidad Asistidas
 
 **Crea Guías de Implementación FHIR R4 completando un Excel, sin escribir FSH a mano.**
 
-La herramienta revisa tu planilla y te explica en español claro qué no cuadra, escribe el código FSH y lo valida con las herramientas oficiales (SUSHI e IG Publisher). Está pensada para guías de Chile que parten de [CL Core](https://hl7chile.cl/fhir/ig/clcore/) 1.9.3.
+La herramienta revisa tu planilla y te explica en español claro qué no cuadra, escribe el código FSH y lo valida con las herramientas estándar del ecosistema FHIR (SUSHI e IG Publisher). Está pensada para guías de Chile que parten de [CL Core](https://hl7chile.cl/fhir/ig/clcore/) 1.9.3.
 
 > **In short (English):** an Excel workbook describes a FHIR R4 Implementation Guide (profiles, extensions, terminology, examples, pages, menu). The tool checks it in plain language, generates FSH deterministically (same workbook, same output, no AI in the main path) and validates it with SUSHI and the official IG Publisher. Documentation is in Spanish; it targets guides built on CL Core, the Chilean national core.
 
-> **Estado: versión 0.1.** Proyecto independiente, hecho con recursos públicos; no usa código, datos ni documentos internos de ninguna organización. Todo lo que genera es un **borrador: una persona lo revisa siempre.** Aún falta probarlo con usuarios que no lo hayan escrito.
+> **Estado: versión 0.1.x (prototipo).** Proyecto independiente, hecho usando solo información pública (documentación y paquetes publicados); no usa código, datos ni documentos internos de ninguna organización. Todo lo que genera es un **borrador: una persona lo revisa siempre.** Aún falta probarlo con usuarios que no lo hayan escrito.
 
 ---
 
@@ -14,7 +14,7 @@ La herramienta revisa tu planilla y te explica en español claro qué no cuadra,
 
 ```
 Excel (tu guía)  →  revisar  →  FSH  →  SUSHI + IG Publisher  →  guía publicada + informe
-                    te dice qué    siempre el mismo     herramientas oficiales,
+                    te dice qué    siempre el mismo     herramientas estándar,
                     corregir       para el mismo Excel  no un modelo de IA
 ```
 
@@ -119,7 +119,7 @@ La carpeta [`examples/`](examples/) tiene libros listos para abrir, cada uno con
 
 «Sin diferencias» significa valores efectivos iguales, no JSON idéntico: los textos explicativos no se comparan ni se copian. Se reproduce con `scripts/prueba_ida_y_vuelta.py`.
 
-**Publicación completa.** CL Core 1.9.3 importado a un libro (con sus 20 ejemplos) y construido desde él pasó SUSHI y el IG Publisher con **0 errores y sin ninguna llamada a un modelo** (octubre de 2026, 18,8 min). Es una guía **importada**, no escrita desde cero, y sus descripciones son las neutras del importador, no el texto original.
+**Publicación completa.** CL Core 1.9.3 importado a un libro (con sus 20 ejemplos) y construido desde él, pasó SUSHI y el IG Publisher con **0 errores y sin ninguna llamada a un modelo** (octubre de 2026, 18,8 min). Es una guía **importada**, no escrita desde cero, y sus descripciones son las neutras del importador, no el texto original.
 
 Hay 460 pruebas automáticas; cada brecha que apareció al replicar un paquete real se cerró con su prueba.
 
@@ -137,7 +137,9 @@ Hay 460 pruebas automáticas; cada brecha que apareció al replicar un paquete r
 
 ## ¿Y la inteligencia artificial?
 
-El camino por Excel **no usa IA**. Existe un segundo camino, opcional y experimental, que parte de una especificación en texto (por ejemplo «registrar presión arterial: sistólica y diastólica, en mmHg») y usa un modelo de lenguaje para convertirla en una ficha; el FSH lo escribe un generador determinista y las herramientas oficiales validan. Hoy cubre **solo observaciones de signos vitales**.
+El camino por Excel **no usa IA**. Existe un segundo camino, opcional y experimental, que parte de una especificación en texto (por ejemplo «registrar presión arterial: sistólica y diastólica, en mmHg») y usa un modelo de lenguaje para convertirla en una ficha; el FSH lo escribe un generador determinista y las herramientas estándar (SUSHI e IG Publisher) validan. Hoy cubre **solo observaciones de signos vitales**.
+
+**Qué decide el modelo.** Propone los datos clínicos de la ficha (códigos como LOINC, unidades, componentes y valores de ejemplo); nunca escribe sintaxis FSH. La herramienta comprueba que el resultado sea **válido**, no que sea **clínicamente correcto**: una persona debe verificar el significado de cada código antes de usar la guía.
 
 ```
 python cl_ig.py generar examples/demo/spec.json                    # desde una ficha, sin modelo
@@ -147,9 +149,15 @@ python cl_ig.py reparar examples/demo/gold --local                 # reparar una
 
 Fue el planteamiento original del proyecto. Las mediciones mostraron que un modelo local pequeño no escribe FSH de forma fiable por sí solo, y por eso el diseño pasó a un núcleo determinista donde el modelo es opcional. Cifras y detalles en [`docs/EXPERIMENTOS.md`](docs/EXPERIMENTOS.md) y [`docs/DECISIONES.md`](docs/DECISIONES.md); las muestras son pequeñas, así que son señales, no garantías.
 
-Backends (`LLM_BACKEND`): `mock` (por defecto, respuestas simuladas), `local` (modelo en tu equipo con [Ollama](https://ollama.com)) y `anthropic` (de pago, opcional, con tu propia clave en `.env`, que nunca se sube al repositorio).
+Backends (`LLM_BACKEND`): `mock` (por defecto, respuestas simuladas), `local` (modelo en tu equipo con [Ollama](https://ollama.com)) y `anthropic` (de pago, opcional, con tu propia clave en `.env`, que nunca se sube al repositorio). El backend `anthropic` está disponible, pero las mediciones de [`docs/EXPERIMENTOS.md`](docs/EXPERIMENTOS.md) no lo incluyen.
+
+**Privacidad.** Con `anthropic`, el texto de la especificación se envía a un servicio externo; con `local` no sale de tu equipo. Sea cual sea el backend, no incluyas datos de pacientes ni información confidencial en las especificaciones.
 
 ---
+
+## Cómo se desarrolló
+
+Es un proyecto unipersonal. Parte del código y de la documentación se escribió con asistencia de herramientas de IA (Claude, de Anthropic), bajo dirección del autor, que revisa los cambios; el comportamiento se comprueba con pruebas automáticas y con la validación de SUSHI e IG Publisher.
 
 ## Documentación
 
@@ -161,6 +169,7 @@ Backends (`LLM_BACKEND`): `mock` (por defecto, respuestas simuladas), `local` (m
 | [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md) | Cómo está construido |
 | [`docs/DECISIONES.md`](docs/DECISIONES.md) | Por qué se decidió así |
 | [`docs/EXPERIMENTOS.md`](docs/EXPERIMENTOS.md) | Mediciones del camino con modelo |
+| [`docs/MEJORAS.md`](docs/MEJORAS.md) | Ideas y límites que podrían abordarse (sin compromisos) |
 | [`docs/LICENCIAS.md`](docs/LICENCIAS.md) | Licencias y procedencia |
 
 ## Estructura del repositorio
@@ -168,7 +177,7 @@ Backends (`LLM_BACKEND`): `mock` (por defecto, respuestas simuladas), `local` (m
 ```
 cl_ig.py     comando único (plantilla, revisar, construir, importar, estructura, generar, reparar, diagnostico)
 libro/       camino por Excel: plantilla, lector, verificador, generador de FSH, importador de paquetes
-agents/      analista, reglas deterministas, reparador, bucle de validación, informe
+agents/      analista, reglas deterministas, reparador, bucle de validación, informe (el nombre es histórico: el núcleo es determinista y el modelo solo interviene en el camino opcional)
 generator/   generador determinista de FSH para signos vitales
 validator/   ejecución de SUSHI e IG Publisher en Docker y lectura de sus errores
 llm/         cliente de modelos (opcional)
